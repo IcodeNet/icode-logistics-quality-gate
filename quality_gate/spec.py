@@ -249,15 +249,16 @@ def cases_required(spec: EvalSpec, minimum_per_slice: int) -> list[Need]:
     criterion's cases together. A bar of 1 has no such number, because no count of passing cases shows "never": it is
     held by a rule in code and by every case passing, so its `total` is None. `per_slice` is `minimum_per_slice` for
     every criterion: the fewest cases each of its slices needs so that no slice is measured by a handful of cases.
+    A bar below 1 that no number of cases up to cases_needed's limit can show raises ValueError, so it is never
+    mistaken for a bar of 1.
     """
-    return [
-        Need(
-            criterion=item.id,
-            total=None if item.bar >= 1 else cases_needed(item.bar),
-            per_slice=minimum_per_slice,
-        )
-        for item in spec.criteria
-    ]
+    needs = []
+    for item in spec.criteria:
+        total = None if item.bar >= 1 else cases_needed(item.bar)
+        if item.bar < 1 and total is None:
+            raise ValueError(f"{item.id}: a bar of {item.bar} needs more than 100,000 passing cases to show")
+        needs.append(Need(criterion=item.id, total=total, per_slice=minimum_per_slice))
+    return needs
 
 
 def need_lines(needs: Sequence[Need]) -> list[str]:

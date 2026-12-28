@@ -211,7 +211,8 @@ def criterion_result(criterion: SpecCriterion, counts: Counts) -> Result:
       <low> to <high>, is at or above the bar of <bar>"; "not met" when high is below it, "not met: <passed> of
       <measured> passed (<rate>), and the whole 95% interval, <low> to <high>, is below the bar of <bar>"; and
       otherwise "not shown", "not shown: <passed> of <measured> passed (<rate>), but the 95% interval, <low> to
-      <high>, reaches below the bar of <bar>".
+      <high>, reaches below the bar of <bar>". With no case measured (every output failed its own schema, say):
+      "not shown", "not shown: no case was measured, so nothing shows the bar of <bar> is held".
     Rates have one decimal place, such as 97.9%; the interval is written by `interval_text`, and bars by `percent`.
     Missing outputs are already measured and failed in the counts (step 8.3).
     """
@@ -238,6 +239,9 @@ def criterion_result(criterion: SpecCriterion, counts: Counts) -> Result:
             return Result(criterion=criterion.id, status="met", sentence=sentence)
         sentence = f"not met: {measured - passed} of {measured} cases failed, and a bar of {bar} allows none"
         return Result(criterion=criterion.id, status="not met", sentence=sentence)
+    if measured == 0:
+        sentence = f"not shown: no case was measured, so nothing shows the bar of {bar} is held"
+        return Result(criterion=criterion.id, status="not shown", sentence=sentence)
     low, high = wilson(passed, measured)
     counted = f"{passed} of {measured} passed ({passed / measured:.1%})"
     interval = interval_text(low, high)
@@ -305,6 +309,7 @@ def handover_problems(note: Handover, spec: EvalSpec, run: Run) -> list[str]:
       otherwise "the note's SHA-256 is not the spec's" when spec_hash(spec) differs.
     - "the note is for <system>, and the spec for <system>" when the system differs.
     - "the note names commit <c>, and the run is on <commit>", and "the note names <set>, and the run is on <set>".
+    - "<id> is in the note twice" for each repeat of a criterion, so a contradictory entry is never skipped.
     - For each criterion of the spec, in order: "<id> is not in the note" when the note does not have it; otherwise
       "<id>: the note gives a bar of <bar>, and the spec <bar>", "<id>: the note names <name> as the customer's
       owner, and the spec <name>", the same for the supplier's owner ("supplier's owner"), and "<id>: the note says
@@ -313,7 +318,7 @@ def handover_problems(note: Handover, spec: EvalSpec, run: Run) -> list[str]:
     - "<id> is in the note, and not in the spec" for each criterion of the note that the spec does not have.
     - "the note's judge is <model> on <slices>, and the spec's is <model> on <slices>" when the model differs or the
       accepted slices are not the same set of slices (their order does not matter), the slices joined by ", ", or
-      "none".
+      "none"; and "the note's judge marks by <rubric>, and the spec's by <rubric>" when the rubric differs.
     - "the <signal> alert goes to <owner>, who is not named in the spec" for each alert whose owner is neither a
       criterion's owner nor a signatory.
     An empty list means the note and the spec agree on everything the note repeats.
@@ -331,6 +336,8 @@ def handover_problems(note: Handover, spec: EvalSpec, run: Run) -> list[str]:
         problems.append(f"the note names commit {note.commit}, and the run is on {run.commit}")
     if note.set != run.set:
         problems.append(f"the note names {note.set}, and the run is on {run.set}")
+    ids = [item.id for item in note.criteria]
+    problems += [f"{cid} is in the note twice" for i, cid in enumerate(ids) if cid in ids[:i]]
     in_note = {item.id: item for item in note.criteria}
     for criterion in spec.criteria:
         repeated = in_note.get(criterion.id)
@@ -370,6 +377,8 @@ def handover_problems(note: Handover, spec: EvalSpec, run: Run) -> list[str]:
             f"the note's judge is {judge(note.judge.model, note.judge.accepted_slices)}, and the spec's is"
             f" {judge(spec.judge.model, spec.judge.accepted_slices)}"
         )
+    if note.judge.rubric != spec.judge.rubric:
+        problems.append(f"the note's judge marks by {note.judge.rubric}, and the spec's by {spec.judge.rubric}")
     people = {spec.signatories.customer, spec.signatories.supplier}
     for criterion in spec.criteria:
         people |= {criterion.owners.customer, criterion.owners.supplier}

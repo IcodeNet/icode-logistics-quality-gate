@@ -9,6 +9,7 @@ Run it with `python -m quality_gate.monitoring`.
 
 import json
 import math
+import sys
 from collections.abc import Mapping, Sequence
 from datetime import date
 from decimal import Decimal
@@ -311,7 +312,9 @@ def dashboard_json(board: Dashboard) -> str:
 
 
 if __name__ == "__main__":
+    # Standard output holds only the JSON document, for a dashboard to read; the alerts, for a person, go to
+    # standard error.
     board = dashboard(load_monitoring(), "quality-gate-spec", 1)
     print(dashboard_json(board), end="")
     for alert in board.alerts:
-        print(f"{alert.signal:8} {alert.owner}: {alert.text}")
+        print(f"{alert.signal:8} {alert.owner}: {alert.text}", file=sys.stderr)

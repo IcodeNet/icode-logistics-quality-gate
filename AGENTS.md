@@ -15,8 +15,8 @@ python -m quality_gate.<module>    # run one part, e.g. quality_gate.ci_gate (ex
 
 ## Rules
 
-- One module per capstone step, each standing alone as its step built it. A fix that also applies to the course's
-  solution goes to the course too, so the two stay in step.
+- One module per capstone step, each standing alone as its step built it. README.md's "Changes since the course"
+  lists every way the code differs from the course's solution, each with a test in `tests/test_edge_cases.py`.
 - A criterion with a bar of 1 ("never") is checked before any count, and can never be quarantined or overridden.
 - Redaction is the only way to the trace exporter. Never add a second processor or exporter beside it.
 - Invented data only. acme-logistics, its customers, postcodes, phone numbers and commits are made up; email

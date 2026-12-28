@@ -59,19 +59,34 @@ The acceptance report on the recorded run says "not accepted" on purpose too. Th
 ```sh
 ruff check .           # lint
 ruff format --check .  # layout
-pytest                 # 117 offline tests, on the recorded data
+pytest                 # 127 offline tests, on the recorded data
 ```
 
-The tests come from the capstone steps of the course. Each one catches a mistake the course plants on purpose, such as a regression on a "never" criterion passing as inconclusive, or a phone number reaching the trace exporter. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on every push and pull request.
+The tests come from the capstone steps of the course, with ten more for the changes below. Each course test catches a mistake the course plants on purpose, such as a regression on a "never" criterion passing as inconclusive, or a phone number reaching the trace exporter. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on every push and pull request.
 
 ## Use it on your own system
 
+`python -m quality_gate.ci_gate` replays the recorded demonstration: it reads `quality_gate/data/runs.json`, gates every recorded commit against the base, and checks quarantine dates against a fixed day, 8 March 2027. It is not yet a merge control for your system. To make it one:
+
 1. Write your customer's brief as `brief.json`, in the same shape, and run `spec.py` until every criterion is ready.
-2. Record your system's outputs as JSON Lines, one line per case, in the shape [the course plan describes](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/docs/course-plan.md#the-step-83-interface-the-recorded-output-shape-the-capstone-gates).
+2. Record your system's outputs as JSON Lines, one line per case, in the shape [the course plan describes](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/docs/course-plan.md#the-step-83-interface-the-recorded-output-shape-the-capstone-gates), once for main and once for the pull request's commit.
 3. Write an adapter for your system: a class with `name`, `outcomes` and `metrics(case, output)`, like `BookingReader` in `booking_reader.py`.
-4. Run `ci_gate.py` in your CI on each pull request, with the baseline from main.
+4. Turn each commit's outputs into one result per case: a case passes when every metric its criteria read passes (`score` in `booking_reader.py` shows the rule). That gives two dictionaries, case id to `"passed"` or `"failed"`: the baseline from main and the candidate.
+5. In your CI job, call `ci_gate.gate(baseline, candidate, never_cases(cases, spec), entries, today=<today's date>)` for that one pair, write `job_summary` to `GITHUB_STEP_SUMMARY`, and exit with `exit_code(decision, override_accepted)`. Pass today's date, so an expired quarantine entry stops counting. Pass `override_accepted=True` only after your gate-policy owner has approved an inconclusive result for this pull request; a block is never overridden, whatever you pass.
 
 Keep the data invented or properly anonymised. Never put real customer requests, names or phone numbers in a golden set.
+
+## Changes since the course
+
+A review of this repository found edge cases that the recorded data never reaches. This repository fixes them, and [`tests/test_edge_cases.py`](tests/test_edge_cases.py) holds a test for each:
+
+- A criterion with a bar below 1 and no case measured (every output failed its own schema) is "not shown", instead of an error.
+- A handover note that gives a criterion twice, or names another judge rubric, is out of step with the spec.
+- A suite that repeats a case is refused before any count.
+- `python -m quality_gate.monitoring` writes only the JSON document to standard output; the alerts for a person go to standard error.
+- A bar too close to 1 to show with 100,000 cases is refused, never read as a bar of 1.
+- A legal or hazardous stress case that expects a booking call is refused; a window with no time zone is a problem, not an error; and a window in another time zone is compared with the tool call in UTC.
+- Text in a booking's postcode field that is not a postcode, such as a name, is never exported in a trace.
 
 ## Where it fits
 

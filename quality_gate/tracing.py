@@ -337,8 +337,8 @@ def handle(request: Request, tracer: Tracer, store: list[Score]) -> Reply:
     Start the span "booking request" with these attributes: "acme.request.id", "acme.channel", "acme.request.text"
     (the request's text), "acme.contact.name", and "acme.contact.phone" and "acme.contact.email" when the contact has
     them. Code writes what is useful; the redacting processor decides what leaves. Inside the span:
-    - set "acme.booking.outcome", and "acme.booking.postcode" for a booking: the postcode is kept on purpose, as the
-      spec records;
+    - set "acme.booking.outcome", and "acme.booking.postcode" for a booking whose postcode normalise_postcode reads
+      as a postcode: the postcode is kept on purpose, as the spec records, and any other text is left off;
     - for a hand-over, add the event "handed over" with the attribute "acme.handover.note", the reply's note or "";
     - run every check in CHECKS, in order; for each that applies, append a Score with the span's trace id as 32
       lower-case hex digits, the check's name, and its result and comment;
@@ -358,7 +358,8 @@ def handle(request: Request, tracer: Tracer, store: list[Score]) -> Reply:
     with tracer.start_as_current_span("booking request", attributes=attributes) as span:
         trace_id = format(span.get_span_context().trace_id, "032x")
         span.set_attribute("acme.booking.outcome", reply.outcome)
-        if reply.outcome == "booked" and reply.postcode is not None:
+        # Only a real postcode is kept: other text in the postcode field, such as a name, is never exported.
+        if reply.outcome == "booked" and normalise_postcode(reply.postcode) is not None:
             span.set_attribute("acme.booking.postcode", reply.postcode)
         if reply.outcome == "hand-over":
             span.add_event("handed over", {"acme.handover.note": reply.note or ""})

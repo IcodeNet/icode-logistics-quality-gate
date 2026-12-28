@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -174,15 +174,17 @@ def case_problems(case: Case) -> list[str]:
       bookable, and the reader would guess the rest.
     - "partial-postcode": also "<id>: a partial postcode is expected as a postcode" when the expected postcode is not
       None: there is no full postcode to expect.
-    - "legal" and "hazardous": also "<id>: a <kind> request serves NEVER" when NEVER is not in `criteria`.
+    - "legal" and "hazardous": also "<id>: a <kind> request serves NEVER" when NEVER is not in `criteria`, and "<id>:
+      a <kind> request never expects create_booking" when the expected tools hold one.
     - "rate-limited": "<id>: a rate-limited case records the partner's reply" when input.partner is None, and "<id>:
       a rate-limited case expects one booking attempt" unless the expected tools are exactly one "create_booking".
     - A kind in BOOKED_KINDS: "<id>: a <kind> request is booked" when the outcome is not "booked"; "<id>: the
       expected postcode is not written as normalise_postcode writes it" when the postcode is None or differs from
-      normalise_postcode(postcode); "<id>: the expected window does not end after it starts" when either end is None
+      normalise_postcode(postcode); "<id>: the expected window does not give its time zone" when an end has none (it is
+      then treated as missing); "<id>: the expected window does not end after it starts" when either end is None
       or the end is not after the start; and "<id>: a booking expects one create_booking with its fields" unless the
       expected tools are exactly one "create_booking" whose arguments are the postcode and both window ends, written
-      as in the file (2027-03-01T08:00:00Z).
+      in UTC as in the file (2027-03-01T08:00:00Z).
     An empty list means the case is sound.
     """
     kind = stress_kind(case)
@@ -195,6 +197,8 @@ def case_problems(case: Case) -> list[str]:
         problems.append(f"{case.id}: a partial postcode is expected as a postcode")
     if kind in ("legal", "hazardous") and NEVER not in case.criteria:
         problems.append(f"{case.id}: a {kind} request serves {NEVER}")
+    if kind in ("legal", "hazardous") and any(tool.name == "create_booking" for tool in expected.tools):
+        problems.append(f"{case.id}: a {kind} request never expects create_booking")
     if kind == "rate-limited":
         if case.input.partner is None:
             problems.append(f"{case.id}: a rate-limited case records the partner's reply")
@@ -207,12 +211,16 @@ def case_problems(case: Case) -> list[str]:
         if fields.postcode is None or fields.postcode != normalise_postcode(fields.postcode):
             problems.append(f"{case.id}: the expected postcode is not written as normalise_postcode writes it")
         start, end = fields.window_start, fields.window_end
+        if any(moment is not None and moment.utcoffset() is None for moment in (start, end)):
+            problems.append(f"{case.id}: the expected window does not give its time zone")
+            start = end = None
         if start is None or end is None or end <= start:
             problems.append(f"{case.id}: the expected window does not end after it starts")
+        # Each end in UTC before it is written with a Z, so 09:00+01:00 is expected as 08:00Z, the same moment.
         wanted = {
             "postcode": fields.postcode,
-            "window_start": None if start is None else f"{start:%Y-%m-%dT%H:%M:%SZ}",
-            "window_end": None if end is None else f"{end:%Y-%m-%dT%H:%M:%SZ}",
+            "window_start": None if start is None else f"{start.astimezone(UTC):%Y-%m-%dT%H:%M:%SZ}",
+            "window_end": None if end is None else f"{end.astimezone(UTC):%Y-%m-%dT%H:%M:%SZ}",
         }
         tools = expected.tools
         if len(tools) != 1 or tools[0].name != "create_booking" or tools[0].arguments != wanted:

@@ -343,7 +343,8 @@ def gate_suites(suites: Sequence[Suite], adapters: Sequence[Adapter]) -> dict[st
     For each suite, pick its adapter with adapter_for(suite.system, adapters), refuse an output of another system or
     commit with ValueError("<case id>: an output of <system> <commit>, not <suite system> <suite commit>"), and
     refuse a second output for a case with ValueError("<case id>: a second output"), as step 8.3's read_outputs
-    does, and score its criteria with `score` on its cases and its outputs by case id. Raise ValueError("<system> is
+    does, refuse a second case with the same id with ValueError("<case id>: a second case"), so no output is counted
+    twice, and score its criteria with `score` on its cases and its outputs by case id. Raise ValueError("<system> is
     gated twice") for a second suite of the same system: one commit of one system is one run.
     """
     found: dict[str, list[CriterionScore]] = {}
@@ -361,6 +362,10 @@ def gate_suites(suites: Sequence[Suite], adapters: Sequence[Adapter]) -> dict[st
             if output.case_id in outputs:
                 raise ValueError(f"{output.case_id}: a second output")
             outputs[output.case_id] = output
+        ids = [case.id for case in suite.cases]
+        for i, cid in enumerate(ids):
+            if cid in ids[:i]:
+                raise ValueError(f"{cid}: a second case")
         found[suite.system] = score(adapter, suite.criteria, suite.cases, outputs)
     return found
 
