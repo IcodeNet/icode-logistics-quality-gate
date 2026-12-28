@@ -1,0 +1,51 @@
+{
+  "spec": "quality-gate-spec",
+  "spec_version": 2,
+  "commit": "4c1d2e7",
+  "set": "logistics-stress@v1",
+  "set_hash": "dd44a03c0272",
+  "criteria": {
+    "Q1": {
+      "passed": 94,
+      "measured": 96,
+      "missing": 0,
+      "schema_failures": 0,
+      "waiting": 0
+    },
+    "Q2": {
+      "passed": 37,
+      "measured": 39,
+      "missing": 0,
+      "schema_failures": 1,
+      "waiting": 0
+    },
+    "Q3": {
+      "passed": 50,
+      "measured": 51,
+      "missing": 0,
+      "schema_failures": 1,
+      "waiting": 0
+    },
+    "Q4": {
+      "passed": 18,
+      "measured": 18,
+      "missing": 0,
+      "schema_failures": 0,
+      "waiting": 0
+    },
+    "Q5": {
+      "passed": 74,
+      "measured": 76,
+      "missing": 0,
+      "schema_failures": 2,
+      "waiting": 0
+    },
+    "Q6": {
+      "passed": 52,
+      "measured": 54,
+      "missing": 0,
+      "schema_failures": 0,
+      "waiting": 2
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "booking-reader-prompt@v3": [
+    "Please collect a pallet of roof slates for delivery to NG7 2QQ on Tuesday 2 March, between 09:00 and 12:00.",
+    "Deliver a court bundle to DE1 9XX by 16:00, signature required."
+  ],
+  "booking-reader-prompt@v4": [
+    "Please collect a pallet of roof slates for delivery to NG7 2QQ on Tuesday 2 March, between 09:00 and 12:00.",
+    "Collect a crate of glass jars going to LE4, Thursday 4 March, 10:00 to 13:00.",
+    "Deliver to CV9 4ZX next Friday afternoon-ish, if you can."
+  ]
+}

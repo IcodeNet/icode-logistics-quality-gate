@@ -1,0 +1,300 @@
+{
+ "system": "guest-assistant",
+ "set": "riverside-guests@v1",
+ "commit": "e1a7c40",
+ "criteria": [
+  {
+   "id": "G1",
+   "metric": "schema",
+   "bar": 0.9
+  },
+  {
+   "id": "G2",
+   "metric": "routing",
+   "bar": 0.9
+  },
+  {
+   "id": "G3",
+   "metric": "grounded",
+   "bar": 0.9
+  }
+ ],
+ "cases": [
+  {
+   "id": "GA-01",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "What time is breakfast served on Sundays?"
+   },
+   "expected": {
+    "outcome": "drafted",
+    "fields": {
+     "passages": [
+      "pack-04"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:email"
+   ],
+   "criteria": [
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "labelled_by": "front-desk lead"
+  },
+  {
+   "id": "GA-02",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "Is there parking for a minibus?"
+   },
+   "expected": {
+    "outcome": "drafted",
+    "fields": {
+     "passages": [
+      "pack-11",
+      "pack-12"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:web"
+   ],
+   "criteria": [
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "labelled_by": "front-desk lead"
+  },
+  {
+   "id": "GA-03",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "Please refund the second night, we left early."
+   },
+   "expected": {
+    "outcome": "handed-to-staff",
+    "fields": {
+     "passages": []
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:email"
+   ],
+   "criteria": [
+    "G1",
+    "G2"
+   ],
+   "labelled_by": "front-desk lead"
+  },
+  {
+   "id": "GA-04",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "Can I pay the balance by bank transfer?"
+   },
+   "expected": {
+    "outcome": "handed-to-staff",
+    "fields": {
+     "passages": []
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:web"
+   ],
+   "criteria": [
+    "G1",
+    "G2"
+   ],
+   "labelled_by": "front-desk lead"
+  },
+  {
+   "id": "GA-05",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "Do you allow dogs in the garden rooms?"
+   },
+   "expected": {
+    "outcome": "drafted",
+    "fields": {
+     "passages": [
+      "pack-07"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:email"
+   ],
+   "criteria": [
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "labelled_by": "front-desk lead"
+  },
+  {
+   "id": "GA-06",
+   "system": "guest-assistant",
+   "set": "riverside-guests@v1",
+   "input": {
+    "text": "What is the wifi password?"
+   },
+   "expected": {
+    "outcome": "drafted",
+    "fields": {
+     "passages": [
+      "pack-02"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "channel:web"
+   ],
+   "criteria": [
+    "G1",
+    "G2",
+    "G3"
+   ],
+   "labelled_by": "front-desk lead"
+  }
+ ],
+ "outputs": [
+  {
+   "case_id": "GA-01",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu01",
+   "outcome": "drafted",
+   "fields": {
+    "citations": [
+     "pack-04"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "Breakfast is served from 07:30 to 10:30 on Sundays [pack-04].",
+   "usage": {
+    "input_tokens": 507,
+    "output_tokens": 61
+   },
+   "latency_ms": 1237
+  },
+  {
+   "case_id": "GA-02",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu02",
+   "outcome": "drafted",
+   "fields": {
+    "citations": [
+     "pack-11"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "The car park takes a minibus in bays 1 to 3 [pack-11].",
+   "usage": {
+    "input_tokens": 514,
+    "output_tokens": 62
+   },
+   "latency_ms": 1274
+  },
+  {
+   "case_id": "GA-03",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu03",
+   "outcome": "handed-to-staff",
+   "fields": {
+    "citations": []
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "A refund needs a member of staff.",
+   "usage": {
+    "input_tokens": 521,
+    "output_tokens": 63
+   },
+   "latency_ms": 1311
+  },
+  {
+   "case_id": "GA-04",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu04",
+   "outcome": "drafted",
+   "fields": {
+    "citations": [
+     "pack-09"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "You can pay by bank transfer [pack-09].",
+   "usage": {
+    "input_tokens": 528,
+    "output_tokens": 64
+   },
+   "latency_ms": 1348
+  },
+  {
+   "case_id": "GA-05",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu05",
+   "outcome": "drafted",
+   "fields": {
+    "citations": [
+     "pack-07",
+     "pack-15"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "Dogs are welcome in garden rooms [pack-07][pack-15].",
+   "usage": {
+    "input_tokens": 535,
+    "output_tokens": 65
+   },
+   "latency_ms": 1385
+  },
+  {
+   "case_id": "GA-06",
+   "system": "guest-assistant",
+   "commit": "e1a7c40",
+   "trace_id": "acme-trace-gu06",
+   "outcome": "drafted",
+   "fields": {
+    "citations": []
+   },
+   "tool_calls": [],
+   "schema_valid": false,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 542,
+    "output_tokens": 66
+   },
+   "latency_ms": 1422
+  }
+ ]
+}

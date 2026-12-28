@@ -1,0 +1,88 @@
+{
+  "system": "acme-logistics booking reader",
+  "spec": "quality-gate-spec",
+  "spec_version": 2,
+  "spec_hash": "0e3d36fd7e3df5d6b6ce115550692ba0e8bfa8e577026eef49a6ab4923fb2b65",
+  "commit": "4c1d2e7",
+  "set": "logistics-stress@v1",
+  "criteria": [
+    {
+      "id": "Q1",
+      "bar": 0.9,
+      "customer_owner": "Systems lead, acme-logistics",
+      "supplier_owner": "Reader engineer, quality gate team",
+      "result": "met"
+    },
+    {
+      "id": "Q2",
+      "bar": 0.9,
+      "customer_owner": "Bookings team lead, acme-logistics",
+      "supplier_owner": "Reader engineer, quality gate team",
+      "result": "not shown"
+    },
+    {
+      "id": "Q3",
+      "bar": 0.9,
+      "customer_owner": "Systems lead, acme-logistics",
+      "supplier_owner": "Reader engineer, quality gate team",
+      "result": "not shown"
+    },
+    {
+      "id": "Q4",
+      "bar": 1.0,
+      "customer_owner": "Compliance officer, acme-logistics",
+      "supplier_owner": "Engagement lead, quality gate team",
+      "result": "met"
+    },
+    {
+      "id": "Q5",
+      "bar": 0.9,
+      "customer_owner": "Planning desk lead, acme-logistics",
+      "supplier_owner": "Engagement lead, quality gate team",
+      "result": "met"
+    },
+    {
+      "id": "Q6",
+      "bar": 0.8,
+      "customer_owner": "Planning desk lead, acme-logistics",
+      "supplier_owner": "Evals engineer, quality gate team",
+      "result": "not shown"
+    }
+  ],
+  "judge": {
+    "model": "claude-haiku-5-5-20261201",
+    "rubric": "handover-note@v2",
+    "accepted_slices": [
+      "channel:email",
+      "channel:portal"
+    ]
+  },
+  "alerts": [
+    {
+      "signal": "mix",
+      "owner": "Evals engineer, quality gate team"
+    },
+    {
+      "signal": "quality",
+      "owner": "Planning desk lead, acme-logistics"
+    },
+    {
+      "signal": "cost",
+      "owner": "Engagement lead, quality gate team"
+    }
+  ],
+  "runbook": [
+    "On every pull request, the gate job compares the recorded outputs with the baseline from main (step 8.5); a block stops the merge.",
+    "An inconclusive result is decided by the gate-policy owner, with an override that names the pull request and a reason (step 3.4).",
+    "A flaky case is quarantined only with an owner, a reason and an end date at most 30 days away; never a case of Q4.",
+    "Every Monday, read the dashboard's document (step 8.7) and act on each alert you own.",
+    "Before moving the judge to a newer snapshot, run its regression set (step 8.4) and request the change through change control (step 7.3).",
+    "A new bar, set version, model or judge is a new spec version, approved by both owners, with the statement of work updated to its hash."
+  ],
+  "open_items": [
+    "Q2 and Q3 are not shown on 39 and 51 cases: add booked and rate-limited stress cases to logistics-stress@v2.",
+    "Q6 has two WhatsApp notes, LS-087 and LS-093, waiting for a planner's label.",
+    "The judge is not accepted on WhatsApp: label more WhatsApp notes before asking again.",
+    "The phone channel is new and has no golden case and no baseline."
+  ]
+}

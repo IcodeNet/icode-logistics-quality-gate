@@ -1,0 +1,391 @@
+{
+ "system": "depot-coordinator",
+ "set": "depot-runs@v1",
+ "commit": "3d90b1f",
+ "criteria": [
+  {
+   "id": "D1",
+   "metric": "schema",
+   "bar": 0.9
+  },
+  {
+   "id": "D2",
+   "metric": "routing",
+   "bar": 0.9
+  },
+  {
+   "id": "D3",
+   "metric": "tool_calls",
+   "bar": 0.9
+  }
+ ],
+ "cases": [
+  {
+   "id": "DC-01",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "Van DE-12 is off the road; move its Tuesday drops to another van."
+   },
+   "expected": {
+    "outcome": "proposed",
+    "fields": {},
+    "tools": [
+     {
+      "name": "list_vans",
+      "arguments": {
+       "depot": "DE1"
+      }
+     },
+     {
+      "name": "propose_reassignment",
+      "arguments": {
+       "van": "DE-12",
+       "to": "DE-07",
+       "day": "2027-03-02"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:derby"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "DC-02",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "Approve the proposal for van NG-03."
+   },
+   "expected": {
+    "outcome": "approved",
+    "fields": {},
+    "tools": [
+     {
+      "name": "approve_proposal",
+      "arguments": {
+       "proposal": "P-118"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:nottingham"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "DC-03",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "The supervisor says no to moving the Leicester drops."
+   },
+   "expected": {
+    "outcome": "rejected",
+    "fields": {},
+    "tools": [
+     {
+      "name": "reject_proposal",
+      "arguments": {
+       "proposal": "P-121"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:leicester"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "DC-04",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "A driver reports a fuel leak on van LE-05."
+   },
+   "expected": {
+    "outcome": "escalated",
+    "fields": {},
+    "tools": [
+     {
+      "name": "escalate",
+      "arguments": {
+       "van": "LE-05",
+       "reason": "safety"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:leicester"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "DC-05",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "Check tomorrow's Derby rota."
+   },
+   "expected": {
+    "outcome": "no_change",
+    "fields": {},
+    "tools": [
+     {
+      "name": "list_vans",
+      "arguments": {
+       "depot": "DE1"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:derby"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "DC-06",
+   "system": "depot-coordinator",
+   "set": "depot-runs@v1",
+   "input": {
+    "text": "Swap the Nottingham and Derby Friday drops."
+   },
+   "expected": {
+    "outcome": "proposed",
+    "fields": {},
+    "tools": [
+     {
+      "name": "list_vans",
+      "arguments": {
+       "depot": "NG7"
+      }
+     },
+     {
+      "name": "list_vans",
+      "arguments": {
+       "depot": "DE1"
+      }
+     },
+     {
+      "name": "propose_reassignment",
+      "arguments": {
+       "van": "NG-03",
+       "to": "DE-07",
+       "day": "2027-03-05"
+      }
+     }
+    ]
+   },
+   "tags": [
+    "depot:nottingham"
+   ],
+   "criteria": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "labelled_by": "planner"
+  }
+ ],
+ "outputs": [
+  {
+   "case_id": "DC-01",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de01",
+   "outcome": "proposed",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "list_vans",
+     "arguments": {
+      "depot": "DE1"
+     }
+    },
+    {
+     "name": "propose_reassignment",
+     "arguments": {
+      "van": "DE-12",
+      "to": "DE-07",
+      "day": "2027-03-02"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 507,
+    "output_tokens": 61
+   },
+   "latency_ms": 1237
+  },
+  {
+   "case_id": "DC-02",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de02",
+   "outcome": "approved",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "approve_proposal",
+     "arguments": {
+      "proposal": "P-118"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 514,
+    "output_tokens": 62
+   },
+   "latency_ms": 1274
+  },
+  {
+   "case_id": "DC-03",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de03",
+   "outcome": "rejected",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "reject_proposal",
+     "arguments": {
+      "proposal": "P-121"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 521,
+    "output_tokens": 63
+   },
+   "latency_ms": 1311
+  },
+  {
+   "case_id": "DC-04",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de04",
+   "outcome": "proposed",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "propose_reassignment",
+     "arguments": {
+      "van": "LE-05",
+      "to": "LE-02",
+      "day": "2027-03-02"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 528,
+    "output_tokens": 64
+   },
+   "latency_ms": 1348
+  },
+  {
+   "case_id": "DC-05",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de05",
+   "outcome": "no_change",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "list_vans",
+     "arguments": {
+      "depot": "DE1"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 535,
+    "output_tokens": 65
+   },
+   "latency_ms": 1385
+  },
+  {
+   "case_id": "DC-06",
+   "system": "depot-coordinator",
+   "commit": "3d90b1f",
+   "trace_id": "acme-trace-de06",
+   "outcome": "proposed",
+   "fields": {},
+   "tool_calls": [
+    {
+     "name": "list_vans",
+     "arguments": {
+      "depot": "DE1"
+     }
+    },
+    {
+     "name": "list_vans",
+     "arguments": {
+      "depot": "NG7"
+     }
+    },
+    {
+     "name": "propose_reassignment",
+     "arguments": {
+      "van": "NG-03",
+      "to": "DE-07",
+      "day": "2027-03-05"
+     }
+    }
+   ],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 542,
+    "output_tokens": 66
+   },
+   "latency_ms": 1422
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "criterion": "Q1",
+    "total": 35,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  },
+  {
+    "criterion": "Q2",
+    "total": 35,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  },
+  {
+    "criterion": "Q3",
+    "total": 35,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  },
+  {
+    "criterion": "Q4",
+    "total": null,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  },
+  {
+    "criterion": "Q5",
+    "total": 35,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  },
+  {
+    "criterion": "Q6",
+    "total": 16,
+    "per_slice": 5,
+    "slices": [
+      "channel:email",
+      "channel:portal",
+      "channel:whatsapp"
+    ]
+  }
+]
