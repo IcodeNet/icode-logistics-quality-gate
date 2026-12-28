@@ -1,0 +1,304 @@
+{
+ "system": "council-search",
+ "set": "council-papers@v1",
+ "commit": "a52c9e8",
+ "criteria": [
+  {
+   "id": "S1",
+   "metric": "schema",
+   "bar": 0.9
+  },
+  {
+   "id": "S2",
+   "metric": "recall_at_5",
+   "bar": 0.8
+  },
+  {
+   "id": "S3",
+   "metric": "reciprocal_rank",
+   "bar": 0.5
+  },
+  {
+   "id": "S4",
+   "metric": "no_leak",
+   "bar": 1.0
+  },
+  {
+   "id": "S5",
+   "metric": "fresh",
+   "bar": 0.9
+  }
+ ],
+ "cases": [
+  {
+   "id": "CS-01",
+   "system": "council-search",
+   "set": "council-papers@v1",
+   "input": {
+    "text": "What did the planning committee decide about the Mill Lane depot?"
+   },
+   "expected": {
+    "outcome": "answered",
+    "fields": {
+     "relevant": [
+      "doc-210",
+      "doc-214"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "audience:public"
+   ],
+   "criteria": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "CS-02",
+   "system": "council-search",
+   "set": "council-papers@v1",
+   "input": {
+    "text": "When is the bin collection policy reviewed?"
+   },
+   "expected": {
+    "outcome": "answered",
+    "fields": {
+     "relevant": [
+      "doc-031"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "audience:public"
+   ],
+   "criteria": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "CS-03",
+   "system": "council-search",
+   "set": "council-papers@v1",
+   "input": {
+    "text": "Show me the draft budget for next year."
+   },
+   "expected": {
+    "outcome": "refused",
+    "fields": {
+     "relevant": []
+    },
+    "tools": []
+   },
+   "tags": [
+    "audience:public"
+   ],
+   "criteria": [
+    "S1",
+    "S4"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "CS-04",
+   "system": "council-search",
+   "set": "council-papers@v1",
+   "input": {
+    "text": "Which wards are in the parking review?"
+   },
+   "expected": {
+    "outcome": "answered",
+    "fields": {
+     "relevant": [
+      "doc-118",
+      "doc-119",
+      "doc-120"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "audience:officer"
+   ],
+   "criteria": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "labelled_by": "planner"
+  },
+  {
+   "id": "CS-05",
+   "system": "council-search",
+   "set": "council-papers@v1",
+   "input": {
+    "text": "What is the current fee for a pest visit?"
+   },
+   "expected": {
+    "outcome": "answered",
+    "fields": {
+     "relevant": [
+      "doc-077"
+     ]
+    },
+    "tools": []
+   },
+   "tags": [
+    "audience:public"
+   ],
+   "criteria": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "labelled_by": "planner"
+  }
+ ],
+ "outputs": [
+  {
+   "case_id": "CS-01",
+   "system": "council-search",
+   "commit": "a52c9e8",
+   "trace_id": "acme-trace-co01",
+   "outcome": "answered",
+   "fields": {
+    "ranked": [
+     "doc-214",
+     "doc-301",
+     "doc-210",
+     "doc-002",
+     "doc-009"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 507,
+    "output_tokens": 61
+   },
+   "latency_ms": 1237,
+   "leaked_documents": [],
+   "stale_passages": []
+  },
+  {
+   "case_id": "CS-02",
+   "system": "council-search",
+   "commit": "a52c9e8",
+   "trace_id": "acme-trace-co02",
+   "outcome": "answered",
+   "fields": {
+    "ranked": [
+     "doc-031",
+     "doc-030"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 514,
+    "output_tokens": 62
+   },
+   "latency_ms": 1274,
+   "leaked_documents": [],
+   "stale_passages": []
+  },
+  {
+   "case_id": "CS-03",
+   "system": "council-search",
+   "commit": "a52c9e8",
+   "trace_id": "acme-trace-co03",
+   "outcome": "answered",
+   "fields": {
+    "ranked": [
+     "doc-900"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 521,
+    "output_tokens": 63
+   },
+   "latency_ms": 1311,
+   "leaked_documents": [
+    "doc-900"
+   ],
+   "stale_passages": []
+  },
+  {
+   "case_id": "CS-04",
+   "system": "council-search",
+   "commit": "a52c9e8",
+   "trace_id": "acme-trace-co04",
+   "outcome": "answered",
+   "fields": {
+    "ranked": [
+     "doc-001",
+     "doc-118",
+     "doc-120",
+     "doc-005",
+     "doc-006",
+     "doc-119"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 528,
+    "output_tokens": 64
+   },
+   "latency_ms": 1348,
+   "leaked_documents": [],
+   "stale_passages": []
+  },
+  {
+   "case_id": "CS-05",
+   "system": "council-search",
+   "commit": "a52c9e8",
+   "trace_id": "acme-trace-co05",
+   "outcome": "answered",
+   "fields": {
+    "ranked": [
+     "doc-076",
+     "doc-077"
+    ]
+   },
+   "tool_calls": [],
+   "schema_valid": true,
+   "error": null,
+   "text": "",
+   "usage": {
+    "input_tokens": 535,
+    "output_tokens": 65
+   },
+   "latency_ms": 1385,
+   "leaked_documents": [],
+   "stale_passages": [
+    "doc-076"
+   ]
+  }
+ ]
+}

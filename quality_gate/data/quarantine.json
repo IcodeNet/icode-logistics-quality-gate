@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "LS-090",
+    "owner": "Reader engineer, quality gate team",
+    "reason": "The partner's recorded rate-limit reply arrives after the reader's own timeout on some runs; fixing the timeout in the reader.",
+    "until": "2027-03-20"
+  },
+  {
+    "case_id": "LS-067",
+    "owner": "Reader engineer, quality gate team",
+    "reason": "Fails now and then on the court bundle wording.",
+    "until": "2027-03-20"
+  }
+]

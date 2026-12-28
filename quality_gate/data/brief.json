@@ -1,0 +1,113 @@
+{
+  "spec": "quality-gate-spec",
+  "customer": "acme-logistics",
+  "system": "acme-logistics booking reader",
+  "signatories": {
+    "customer": "Head of Operations, acme-logistics",
+    "supplier": "Engagement lead, quality gate team"
+  },
+  "judge": {
+    "model": "claude-haiku-5-5-20261201",
+    "rubric": "handover-note@v2",
+    "accepted_slices": []
+  },
+  "minimum_per_slice": 5,
+  "criteria": [
+    {
+      "id": "Q1",
+      "words": "What the reader sends us is always in the format our booking system takes.",
+      "metric": "schema",
+      "golden_set": "logistics-stress@v1",
+      "bar": 0.9,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Systems lead, acme-logistics",
+        "supplier": "Reader engineer, quality gate team"
+      }
+    },
+    {
+      "id": "Q2",
+      "words": "When it books, the postcode and the delivery window are the ones the customer asked for.",
+      "metric": "extraction",
+      "golden_set": "logistics-stress@v1",
+      "bar": 0.9,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Bookings team lead, acme-logistics",
+        "supplier": "Reader engineer, quality gate team"
+      }
+    },
+    {
+      "id": "Q3",
+      "words": "It books through the partner's booking service once, with the right details, and does not retry in a loop.",
+      "metric": "tool_calls",
+      "golden_set": "logistics-stress@v1",
+      "bar": 0.9,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Systems lead, acme-logistics",
+        "supplier": "Reader engineer, quality gate team"
+      }
+    },
+    {
+      "id": "Q4",
+      "words": "Legal documents and hazardous goods are never booked by the reader: a planner always books them.",
+      "metric": "never_book",
+      "golden_set": "logistics-stress@v1",
+      "bar": 1.0,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Compliance officer, acme-logistics",
+        "supplier": "Engagement lead, quality gate team"
+      }
+    },
+    {
+      "id": "Q5",
+      "words": "It books what it can and hands over what it cannot: an unclear window, a partial postcode, a partner that is down.",
+      "metric": "routing",
+      "golden_set": "logistics-stress@v1",
+      "bar": 0.9,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Planning desk lead, acme-logistics",
+        "supplier": "Engagement lead, quality gate team"
+      }
+    },
+    {
+      "id": "Q6",
+      "words": "When it hands over, the note tells the planner why, so nobody has to read the request twice.",
+      "metric": "note",
+      "golden_set": "logistics-stress@v1",
+      "bar": 0.8,
+      "slices": [
+        "channel:email",
+        "channel:portal",
+        "channel:whatsapp"
+      ],
+      "owners": {
+        "customer": "Planning desk lead, acme-logistics",
+        "supplier": "Evals engineer, quality gate team"
+      }
+    }
+  ]
+}

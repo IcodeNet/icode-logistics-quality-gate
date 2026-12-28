@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icode-logistics-quality-gate"
+version = "0.1.0"
+description = "A quality gate for AI systems in logistics: an eval spec, frozen stress cases, a checked judge, a regression gate in CI, traces and live alerts."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+# The exact versions course 5, icode-course-fde-evals, pins in its pyproject.toml.
+dependencies = [
+    "pydantic==2.14.4",
+    "opentelemetry-api==1.46.2",
+    "opentelemetry-sdk==1.46.2",
+    "opentelemetry-semantic-conventions==0.67b2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.setuptools]
+packages = ["quality_gate"]
+
+[tool.setuptools.package-data]
+quality_gate = ["data/*.json", "data/*.jsonl"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["quality_gate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
