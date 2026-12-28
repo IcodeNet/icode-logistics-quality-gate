@@ -59,10 +59,10 @@ The acceptance report on the recorded run says "not accepted" on purpose too. Th
 ```sh
 ruff check .           # lint
 ruff format --check .  # layout
-pytest                 # 127 offline tests, on the recorded data
+pytest                 # 131 offline tests, on the recorded data
 ```
 
-The tests come from the capstone steps of the course, with ten more for the changes below. Each course test catches a mistake the course plants on purpose, such as a regression on a "never" criterion passing as inconclusive, or a phone number reaching the trace exporter. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on pushes to main and on pull requests.
+The tests come from the capstone steps of the course, with ten more for the changes below and four from an independent review ([`tests/test_review_follow_ups.py`](tests/test_review_follow_ups.py)). Each course test catches a mistake the course plants on purpose, such as a regression on a "never" criterion passing as inconclusive, or a phone number reaching the trace exporter. [CI](.github/workflows/ci.yml) runs the same three commands on Python 3.12 and 3.13, on pushes to main and on pull requests.
 
 ## Use it on your own system
 
